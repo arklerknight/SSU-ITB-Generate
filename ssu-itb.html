@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Seleksi - SSU ITB</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #0f172a; /* Slate 900 for dark text */
+            --primary-light: #1e293b;
+            --itb-blue: #002d62; /* Official ITB blue */
+            --accent: #2563eb; /* Blue accent */
+            --accent-hover: #1d4ed8;
+            --success: #155724; /* Green for LULUS */
+            --success-color: #0f5132;
+            --success-bg: #d1e7dd;
+            --danger: #721c24; /* Red for TIDAK LULUS */
+            --danger-color: #842029;
+            --danger-bg: #f8d7da;
+            --bg-page: #f1f5f9; /* Soft light gray/blue background */
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --form-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: #334155;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Centered layout wrapper */
+        .wrapper {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Beautiful Control Panel */
+        .generator-container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--form-shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .generator-header {
+            background: linear-gradient(135deg, var(--itb-blue), #1d4ed8);
+            color: #ffffff;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .generator-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .generator-header p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .generator-body {
+            padding: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input[type="text"], 
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1e293b;
+            background-color: #f8fafc;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .form-group input[type="text"]:focus, 
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Pill Toggle for Status Kelulusan */
+        .status-toggle-container {
+            display: flex;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .status-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .status-btn-tidak {
+            color: #64748b;
+        }
+        .status-btn-tidak.active {
+            background-color: #ef4444;
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .status-btn-lulus {
+            color: #64748b;
+        }
+        .status-btn-lulus.active {
+            background-color: #22c55e;
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(34, 197, 94, 0.2);
+        }
+
+        /* Custom File Upload Button */
+        .file-upload-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-upload-btn {
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .file-upload-btn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .file-reset-btn {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .file-reset-btn:hover {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 120px;
+            height: 38px;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* Navbar - matches mockup exactly */
+        .navbar {
+            background-color: #ffffff;
+            padding: 9px 0;
+            border-bottom: 1px solid #dde1e7;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0 20px;
+        }
+        .navbar-left {
+            display: flex;
+            gap: 30px;
+        }
+        /* All nav links = dark grey like mockup */
+        .navbar-left a, .navbar-right a {
+            color: #555e6d;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 400;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            transition: color 0.2s;
+        }
+        .navbar-left a:hover, .navbar-right a:hover {
+            color: #002d62;
+        }
+        
+        /* Page Header - matches mockup exactly */
+        .page-header {
+            background-color: #ffffff;
+            padding: 10px 0;
+            border-bottom: 1px solid #dde1e7;
+        }
+        .header-container {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0 20px;
+        }
+        /* "Hasil Seleksi" = navy blue, semi-bold like mockup */
+        .page-header h1 {
+            margin: 0;
+            color: #2c3e6b;
+            font-size: 19px;
+            font-weight: 600;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 0; /* Square corners */
+            border: 1px solid #d1d5db; /* Solid gray border matching mockup */
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        /* Card Header */
+        .card-title {
+            text-align: center;
+            color: #1e293b;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 35px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Identity Section */
+        .identity-section {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 35px;
+            align-items: center; /* Center vertically align image and table */
+        }
+        .photo-container {
+            flex-shrink: 0;
+            width: 150px;
+            height: 200px;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 0; /* Square corners */
+            position: relative;
+        }
+        .photo-container.empty::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #e2e8f0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a0aec0'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+            background-size: 65% 65%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .info-table {
+            flex-grow: 1;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .info-table td {
+            padding: 14px 0;
+            border-bottom: none; /* Remove default borders */
+            font-size: 15px;
+            color: #334155;
+            vertical-align: middle;
+        }
+        .info-table tr:first-child td {
+            border-bottom: 1px solid #e2e8f0; /* Only show bottom border for the first row */
+        }
+        .info-table td:first-child {
+            width: 140px;
+            color: #64748b;
+        }
+        .info-table td.value {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* Result Section */
+        .result-box {
+            background-color: #f8fafc;
+            padding: 35px 30px;
+            text-align: center;
+            border-radius: 0; /* Square corners */
+            border: none; /* No border around result box */
+        }
+        .result-box p {
+            margin: 8px 0;
+            color: #334155;
+            font-size: 16px;
+        }
+        .result-status {
+            font-size: 26px !important;
+            font-weight: 800;
+            margin: 15px 0 !important;
+            letter-spacing: 0.5px;
+        }
+
+        .status-text-lulus {
+            color: #16a34a !important; /* Green */
+        }
+        .status-text-tidak-lulus {
+            color: #8b0000 !important; /* Maroon / Red matching photo */
+        }
+
+        .result-box .event-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 20px !important;
+        }
+        .result-message {
+            margin-top: 20px !important;
+            font-size: 14px !important;
+            line-height: 1.6;
+            color: #64748b;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: justify;
+            text-align-last: center; /* Beautiful text justification with centered final line */
+        }
+
+        /* Floating Action Button (FAB) */
+        .floating-edit-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--itb-blue);
+            color: white;
+            border: none;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 999;
+        }
+
+        .floating-edit-btn:hover {
+            transform: scale(1.05);
+            background-color: var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            .container {
+                margin: 15px auto;
+                padding: 20px;
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+            }
+            .identity-section {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                text-align: center;
+            }
+            .info-table td {
+                padding: 10px 0;
+            }
+            .info-table td:first-child {
+                width: 100px;
+                text-align: left;
+            }
+            .info-table td.value {
+                text-align: left;
+            }
+            .result-box {
+                padding: 20px 15px;
+            }
+        }
+
+        /* Confetti Emoji Animation */
+        .emoji-confetti {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 28px;
+            user-select: none;
+            animation: floatConfetti 3s ease-out forwards;
+        }
+        @keyframes floatConfetti {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.3);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(var(--drift)) rotate(var(--rotation)) scale(var(--scale));
+                opacity: 0;
+            }
+        }
+
+        /* Lulus Details Table */
+        .lulus-details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+        .lulus-details-table td {
+            padding: 14px 0;
+            font-size: 15px;
+            color: #334155;
+            vertical-align: middle;
+        }
+        .lulus-details-table td:first-child {
+            width: 260px; /* Spaced to match labels */
+            color: #64748b;
+        }
+        .lulus-details-table td.value {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .lulus-details-table tr td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .lulus-details-table tr.last-row td {
+            border-bottom: none;
+        }
+
+        /* Lulus Info Box */
+        .lulus-info-box {
+            background-color: #f8fafc;
+            border: 1px solid #dde1e7;
+            padding: 16px 20px;
+            font-size: 14px;
+            color: #64748b;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .lulus-info-box a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .lulus-info-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* Lulus Buttons Group */
+        .lulus-buttons-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .lulus-buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 640px) {
+            .lulus-buttons-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .lulus-btn {
+            background-color: #1e88e5; /* Vibrant ITB action button blue */
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            font-family: inherit;
+        }
+        .lulus-btn:hover {
+            background-color: #1565c0;
+        }
+        .lulus-btn.full-width {
+            width: 100%;
+        }
+
+        /* Result Section States */
+        .result-box.lulus-state {
+            background-color: #d1e7dd; /* Mint green matching mockup */
+            border: none;
+            padding: 24px;
+            border-radius: 6px; /* Rounded corners as shown in crop */
+        }
+        .result-box.lulus-state p, 
+        .result-box.lulus-state .event-name, 
+        .result-box.lulus-state .result-message {
+            color: #0f5132 !important; /* Dark forest green text */
+        }
+        .result-box.lulus-state .result-status {
+            color: #0f5132 !important;
+            font-size: 26px !important;
+            font-weight: 700; /* Clean bold weight matching mockup */
+            margin: 10px 0 !important;
+        }
+
+        .result-box.tidak-lulus-state {
+            background-color: #f8fafc;
+            border: none;
+        }
+        .result-box.tidak-lulus-state p {
+            color: #334155;
+        }
+        .result-box.tidak-lulus-state .event-name {
+            color: #475569;
+        }
+        .result-box.tidak-lulus-state .result-message {
+            color: #64748b;
+        }
+        .result-box.tidak-lulus-state .result-status {
+            color: #8b0000 !important;
+            font-size: 26px !important;
+        }
+
+        /* Dynamic row border handler */
+        .info-table tr td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-table tr.last-row td {
+            border-bottom: none;
+        }
+
+        /* Footer text styling */
+        .footer-container {
+            max-width: 800px;
+            margin: 20px auto;
+            width: 100%;
+            box-sizing: border-box;
+            padding-left: 0;
+        }
+        .footer-text {
+            color: #002d62;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1.5px solid #002d62;
+            display: inline-block;
+            cursor: pointer;
+            padding-bottom: 2px;
+            font-family: inherit;
+        }
+        @media (max-width: 840px) {
+            .footer-container {
+                padding-left: 20px;
+            }
+        }
+
+        /* Print adjustments */
+        @media print {
+            .generator-container, 
+            .floating-edit-btn,
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff;
+                padding-bottom: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Generator Form -->
+    <div class="generator-container no-print" id="generatorForm">
+        <div class="generator-header">
+            <div>
+                <h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                    Panel Generator Pengumuman
+                </h3>
+                <p>Ubah data pengumuman hasil seleksi secara langsung dan lihat perubahannya seketika.</p>
+            </div>
+        </div>
+        <div class="generator-body">
+            <div class="form-grid">
+                <!-- Left Column -->
+                <div>
+                    <div class="form-group">
+                        <label for="inputNoSeleksi">No. Seleksi</label>
+                        <input type="text" id="inputNoSeleksi" value="" oninput="updateView()">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputNama">Nama Lengkap</label>
+                        <input type="text" id="inputNama" value="" oninput="updateView()">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputNISN">NISN (Nomor Induk Siswa Nasional)</label>
+                        <input type="text" id="inputNISN" value="" oninput="updateView()">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputNPSN">NPSN (Nomor Pokok Sekolah Nasional)</label>
+                        <input type="text" id="inputNPSN" value="" oninput="updateView()">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputUKT">Uang Kuliah Tunggal (UKT)</label>
+                        <input type="text" id="inputUKT" value="" placeholder="Contoh: Rp 12.500.000" oninput="formatCurrency(this)">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputIPI">Iuran Pengembangan Institusi (IPI)</label>
+                        <input type="text" id="inputIPI" value="" placeholder="Contoh: Rp 25.000.000" oninput="formatCurrency(this)">
+                    </div>
+                    <div class="form-group">
+                        <label>Status Kelulusan</label>
+                        <div class="status-toggle-container">
+                            <button type="button" class="status-btn status-btn-tidak active" id="btnStatusTidak" onclick="setStatus('TIDAK LULUS')">TIDAK LULUS</button>
+                            <button type="button" class="status-btn status-btn-lulus" id="btnStatusLulus" onclick="setStatus('LULUS')">LULUS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <div class="form-group">
+                        <label for="inputEvent">Nama Seleksi / Jalur</label>
+                        <input type="text" id="inputEvent" value="seleksi Siswa Unggul ITB (SSU-ITB) 2026" oninput="updateView()">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputFakultas">Fakultas</label>
+                        <select id="inputFakultas" onchange="onFakultasChange()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPeminatan">Peminatan</label>
+                        <select id="inputPeminatan" onchange="updateView()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputMessage">Pesan Pengumuman</label>
+                        <textarea id="inputMessage" rows="4" oninput="onMessageInput()"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Foto Peserta</label>
+                        <div class="file-upload-wrapper">
+                            <div class="file-upload-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Pilih Foto SMA...
+                                <input type="file" id="inputFile" accept="image/*" onchange="previewImage(event)">
+                            </div>
+                            <button type="button" class="file-reset-btn" onclick="resetPhoto()">Atur Ulang Foto</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-secondary" onclick="toggleForm(false)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    Sembunyikan Form
+                </button>
+                <button type="button" class="btn btn-primary" onclick="printPage()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Cetak / Simpan PDF
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                    Reset Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Mockup -->
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="navbar-left">
+                <a href="#">Web Penerimaan Mahasiswa ITB</a>
+                <a href="#">Layanan Tiket</a>
+            </div>
+            <div class="navbar-right">
+                <a href="#">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="header-container">
+            <h1>Hasil Seleksi</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="card-title">HASIL SELEKSI</h2>
+        
+        <div class="identity-section">
+            <div class="photo-container empty">
+                <img id="displayFoto" src="" alt="Foto Peserta" style="display: none;">
+            </div>
+            <table class="info-table" id="infoTable">
+                <tr>
+                    <td>No. Seleksi</td>
+                    <td class="value" id="displayNoSeleksi">: </td>
+                </tr>
+                <tr>
+                    <td>Nama</td>
+                    <td class="value" id="displayNama">: </td>
+                </tr>
+                <tr id="rowNISN" style="display: none;">
+                    <td>Nomor Induk Siswa Nasional (NISN)</td>
+                    <td class="value" id="displayNISN">: </td>
+                </tr>
+                <tr id="rowNPSN" style="display: none;">
+                    <td>Nomor Pokok Sekolah Nasional (NPSN)</td>
+                    <td class="value" id="displayNPSN">: </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="result-box">
+            <p id="displayGreeting">Mohon maaf, anda:</p>
+            <p class="result-status status-text-tidak-lulus" id="displayStatus">TIDAK LULUS</p>
+            <p class="event-name" id="displayEvent">pada Seleksi Siswa Unggul ITB (SSU-ITB) 2026</p>
+            <p class="result-message" id="displayMessage">
+                Terimakasih sudah berjuang sejauh ini. Ini bukan akhir, tetapi bagian dari perjalananmu.
+                Jadikan ini sebagai motivasi untuk bangkit, belajar, dan melangkah maju menuju kesuksesan
+                yang lebih besar. Di balik setiap kegagalan terdapat pelajaran berharga yang akan
+                membuatmu lebih kuat. Jangan pernah berhenti bermimpi dan berusaha. Kamu memiliki
+                potensi luar biasa dengan masa depan penuh dengan peluang. Tetap semangat!
+            </p>
+        </div>
+
+        <!-- Lulus Details Table -->
+        <table class="lulus-details-table" id="lulusDetailsTable" style="display: none;">
+            <tr id="rowDisplayFakultas">
+                <td>Fakultas</td>
+                <td class="value" id="displayFakultas">: Fakultas Teknik Pertambangan dan Perminyakan (FTTM)</td>
+            </tr>
+            <tr id="rowDisplayPeminatan">
+                <td>Peminatan</td>
+                <td class="value" id="displayPeminatan">: Teknik Perminyakan</td>
+            </tr>
+            <tr id="rowDisplayUKT">
+                <td>Uang Kuliah Tunggal (UKT)</td>
+                <td class="value" id="displayUKT">: Rp 12.500.000</td>
+            </tr>
+            <tr id="rowDisplayIPI">
+                <td>Iuran Pengembangan Institusi (IPI)</td>
+                <td class="value" id="displayIPI">: Rp 25.000.000</td>
+            </tr>
+        </table>
+
+        <!-- Lulus Info Box -->
+        <div class="lulus-info-box" id="lulusInfoBox" style="display: none;">
+            Informasi pendaftaran ulang dan pembayaran biaya pendidikan dapat diperoleh di laman <a href="https://admission.itb.ac.id" target="_blank">https://admission.itb.ac.id</a>
+        </div>
+
+        <!-- Lulus Action Buttons -->
+        <div class="lulus-buttons-grid no-print" id="lulusButtons" style="display: none;">
+            <div class="lulus-buttons-row">
+                <button class="lulus-btn" onclick="alert('Membuka halaman Aktivasi Data Induk Mahasiswa...')">
+                    Aktivasi Data Induk Mahasiswa / Pendaftaran Ulang
+                </button>
+                <button class="lulus-btn" onclick="window.print()">
+                    Cetak Kartu Seleksi
+                </button>
+            </div>
+            <button class="lulus-btn full-width" onclick="alert('Mengunduh Surat Penerimaan...')">
+                Unduh Surat Penerimaan
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Text -->
+    <div class="footer-container no-print">
+        <div class="footer-text">Penerimaan Mahasiswa Baru</div>
+    </div>
+
+    <!-- Floating Show Form Button -->
+    <button class="floating-edit-btn no-print" id="floatingEditBtn" onclick="toggleForm(true)" style="display: none;" title="Tampilkan Panel Edit">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+    </button>
+
+    <script>
+        // State variables
+        let currentStatus = 'TIDAK LULUS';
+        let isMessageManuallyEdited = false;
+
+        const defaultFailureMessage = "Terimakasih sudah berjuang sejauh ini. Ini bukan akhir, tetapi bagian dari perjalananmu. Jadikan ini sebagai motivasi untuk bangkit, belajar, dan melangkah maju menuju kesuksesan yang lebih besar. Di balik setiap kegagalan terdapat pelajaran berharga yang akan membuatmu lebih kuat. Jangan pernah berhenti bermimpi dan berusaha. Kamu memiliki potensi luar biasa dengan masa depan penuh dengan peluang. Tetap semangat!";
+        
+        const defaultSuccessMessage = "Selamat bergabung dengan keluarga besar ITB dan memulai perjalanan baru dalam mewujudkan #masadepanbersama — #FutureTogether!";
+
+        const fakultasData = {
+            "Fakultas Ilmu dan Teknologi Kebumian (FITB)": [
+                "Meteorologi",
+                "Oseanografi",
+                "Teknik Geodesi dan Geomatika",
+                "Teknik Geologi"
+            ],
+            "Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)": [
+                "Aktuaria",
+                "Astronomi",
+                "Fisika",
+                "Kimia",
+                "Matematika"
+            ],
+            "Fakultas Seni Rupa dan Desain (FSRD)": [
+                "Desain Interior",
+                "Desain Komunikasi Visual (DKV)",
+                "Desain Produk",
+                "Kriya",
+                "Seni Rupa"
+            ],
+            "Fakultas Teknik Mesin dan Dirgantara (FTMD)": [
+                "Teknik Dirgantara",
+                "Teknik Material",
+                "Teknik Mesin"
+            ],
+            "Fakultas Teknik Pertambangan dan Perminyakan (FTTM)": [
+                "Teknik Geofisika",
+                "Teknik Metalurgi",
+                "Teknik Perminyakan",
+                "Teknik Pertambangan"
+            ],
+            "Fakultas Teknik Sipil dan Lingkungan (FTSL)": [
+                "Teknik Lingkungan",
+                "Teknik Kelautan",
+                "Teknik Sipil",
+                "Rekayasa Infrastruktur Lingkungan",
+                "Teknik dan Pengelolaan Sumber Daya Air"
+            ],
+            "Fakultas Teknologi Industri (FTI)": [
+                "Teknik Kimia",
+                "Teknik Fisika",
+                "Teknik Industri",
+                "Manajemen Rekayasa Industrial",
+                "Teknik Pangan",
+                "Teknik Bioenergi dan Kemurgi"
+            ],
+            "Sekolah Arsitektur, Perencanaan, dan Pengembangan Kebijakan (SAPPK)": [
+                "Arsitektur",
+                "Perencanaan Wilayah dan Kota (Planologi)"
+            ],
+            "Sekolah Bisnis dan Manajemen (SBM)": [
+                "Manajemen",
+                "Kewirausahaan"
+            ],
+            "Sekolah Farmasi (SF)": [
+                "Sains dan Teknologi Farmasi",
+                "Farmasi Klinik dan Komunitas"
+            ],
+            "Sekolah Ilmu dan Teknologi Hayati (SITH)": [
+                "Biologi",
+                "Mikrobiologi",
+                "Rekayasa Hayati",
+                "Rekayasa Pertanian",
+                "Rekayasa Kehutanan",
+                "Teknologi Pascapanen"
+            ],
+            "Sekolah Teknik Elektro dan Informatika (STEI)": [
+                "Teknik Informatika",
+                "Sistem dan Teknologi Informasi",
+                "Teknik Elektro",
+                "Teknik Telekomunikasi",
+                "Teknik Biomedis",
+                "Teknik Tenaga Listrik"
+            ]
+        };
+
+        function initFacultyDropdowns() {
+            const fakultasSelect = document.getElementById('inputFakultas');
+            fakultasSelect.innerHTML = '';
+            
+            for (const key in fakultasData) {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = key;
+                fakultasSelect.appendChild(opt);
+            }
+            
+            // Trigger initial change
+            onFakultasChange();
+        }
+
+        function onFakultasChange() {
+            const fakultasSelect = document.getElementById('inputFakultas');
+            const peminatanSelect = document.getElementById('inputPeminatan');
+            const selectedFakultas = fakultasSelect.value;
+            
+            peminatanSelect.innerHTML = '';
+            
+            // Add an optional "Tanpa Peminatan" option
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = 'Tanpa Peminatan (Tidak Ditampilkan)';
+            peminatanSelect.appendChild(defaultOpt);
+            
+            if (fakultasData[selectedFakultas]) {
+                fakultasData[selectedFakultas].forEach(peminatan => {
+                    const opt = document.createElement('option');
+                    opt.value = peminatan;
+                    opt.textContent = peminatan;
+                    peminatanSelect.appendChild(opt);
+                });
+            }
+            
+            updateView();
+        }
+
+        // Initialize form messages
+        document.getElementById('inputMessage').value = defaultFailureMessage;
+
+        function updateView() {
+            const noSeleksi = document.getElementById('inputNoSeleksi').value;
+            const nama = document.getElementById('inputNama').value;
+            const eventName = document.getElementById('inputEvent').value;
+            
+            const nisn = document.getElementById('inputNISN').value;
+            const npsn = document.getElementById('inputNPSN').value;
+            const ukt = document.getElementById('inputUKT').value;
+            const ipi = document.getElementById('inputIPI').value;
+            const fakultas = document.getElementById('inputFakultas').value;
+            const peminatan = document.getElementById('inputPeminatan').value;
+
+            document.getElementById('displayNoSeleksi').innerText = ': ' + noSeleksi;
+            document.getElementById('displayNama').innerText = ': ' + nama;
+            document.getElementById('displayEvent').innerText = 'pada ' + eventName;
+
+            // Update display values for LULUS only fields
+            document.getElementById('displayNISN').innerText = ': ' + nisn;
+            document.getElementById('displayNPSN').innerText = ': ' + npsn;
+            document.getElementById('displayUKT').innerText = ': ' + ukt;
+            document.getElementById('displayIPI').innerText = ': ' + ipi;
+            document.getElementById('displayFakultas').innerText = ': ' + fakultas;
+            document.getElementById('displayPeminatan').innerText = ': ' + peminatan;
+
+            // Handle status updates
+            const greetingEl = document.getElementById('displayGreeting');
+            const statusEl = document.getElementById('displayStatus');
+            const messageEl = document.getElementById('displayMessage');
+            const resultBoxEl = document.querySelector('.result-box');
+            
+            // Elements to show/hide
+            const rowNISN = document.getElementById('rowNISN');
+            const rowNPSN = document.getElementById('rowNPSN');
+            const lulusDetailsTable = document.getElementById('lulusDetailsTable');
+            const lulusInfoBox = document.getElementById('lulusInfoBox');
+            const lulusButtons = document.getElementById('lulusButtons');
+            const rowDisplayPeminatan = document.getElementById('rowDisplayPeminatan');
+            
+            if (currentStatus === 'LULUS') {
+                greetingEl.innerText = 'Selamat, anda:';
+                statusEl.innerText = 'LULUS';
+                resultBoxEl.className = 'result-box lulus-state';
+                
+                // Show Lulus UI components
+                rowNISN.style.display = '';
+                rowNPSN.style.display = '';
+                lulusDetailsTable.style.display = '';
+                lulusInfoBox.style.display = '';
+                lulusButtons.style.display = '';
+
+                // Handle optional peminatan
+                if (peminatan.trim() === '') {
+                    rowDisplayPeminatan.style.display = 'none';
+                } else {
+                    rowDisplayPeminatan.style.display = '';
+                }
+                
+                if (!isMessageManuallyEdited) {
+                    messageEl.innerText = defaultSuccessMessage;
+                    document.getElementById('inputMessage').value = defaultSuccessMessage;
+                } else {
+                    messageEl.innerText = document.getElementById('inputMessage').value;
+                }
+            } else {
+                greetingEl.innerText = 'Mohon maaf, anda:';
+                statusEl.innerText = 'TIDAK LULUS';
+                resultBoxEl.className = 'result-box tidak-lulus-state';
+                
+                // Hide Lulus UI components
+                rowNISN.style.display = 'none';
+                rowNPSN.style.display = 'none';
+                lulusDetailsTable.style.display = 'none';
+                lulusInfoBox.style.display = 'none';
+                lulusButtons.style.display = 'none';
+                
+                if (!isMessageManuallyEdited) {
+                    messageEl.innerText = defaultFailureMessage;
+                    document.getElementById('inputMessage').value = defaultFailureMessage;
+                } else {
+                    messageEl.innerText = document.getElementById('inputMessage').value;
+                }
+            }
+
+            // Apply dynamic border styling for visible table rows
+            styleVisibleRows('infoTable');
+            styleVisibleRows('lulusDetailsTable');
+        }
+
+        function styleVisibleRows(tableId) {
+            const table = document.getElementById(tableId);
+            if (!table) return;
+            const rows = Array.from(table.querySelectorAll('tr'));
+            let lastVisible = null;
+            rows.forEach(row => {
+                row.classList.remove('last-row');
+                if (row.style.display !== 'none') {
+                    lastVisible = row;
+                }
+            });
+            if (lastVisible) {
+                lastVisible.classList.add('last-row');
+            }
+        }
+
+        function triggerEmojiConfetti() {
+            const container = document.body;
+            const emojis = ['🎉', '🎊', '👏', '🥳', '✨', '🎈', '⭐'];
+            const duration = 3000;
+            
+            for (let i = 0; i < 40; i++) {
+                const element = document.createElement('div');
+                element.className = 'emoji-confetti no-print';
+                element.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+                element.style.setProperty('--rotation', (Math.random() * 360) + 'deg');
+                element.style.setProperty('--scale', Math.random() * 1 + 0.5);
+                element.style.animationDelay = Math.random() * 0.5 + 's';
+                
+                container.appendChild(element);
+                
+                setTimeout(() => {
+                    element.remove();
+                }, duration + 500);
+            }
+        }
+
+        function setStatus(status) {
+            currentStatus = status;
+            
+            const btnTidakEl = document.getElementById('btnStatusTidak');
+            const btnLulusEl = document.getElementById('btnStatusLulus');
+            
+            if (status === 'LULUS') {
+                btnLulusEl.classList.add('active');
+                btnTidakEl.classList.remove('active');
+                triggerEmojiConfetti();
+            } else {
+                btnTidakEl.classList.add('active');
+                btnLulusEl.classList.remove('active');
+            }
+            
+            updateView();
+        }
+
+        function onMessageInput() {
+            isMessageManuallyEdited = true;
+            updateView();
+        }
+
+        function formatCurrency(input) {
+            let value = input.value.replace(/\D/g, "");
+            if (value === "") {
+                input.value = "";
+            } else {
+                let formattedValue = new Intl.NumberFormat('id-ID').format(value);
+                input.value = "Rp " + formattedValue;
+            }
+            updateView();
+        }
+
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const display = document.getElementById('displayFoto');
+                display.src = reader.result;
+                display.style.display = 'block';
+                document.querySelector('.photo-container').classList.remove('empty');
+            }
+            if(event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+
+        function resetPhoto() {
+            const display = document.getElementById('displayFoto');
+            display.src = '';
+            display.style.display = 'none';
+            document.querySelector('.photo-container').classList.add('empty');
+            document.getElementById('inputFile').value = '';
+        }
+
+        function resetForm() {
+            document.getElementById('inputNoSeleksi').value = '';
+            document.getElementById('inputNama').value = '';
+            document.getElementById('inputNISN').value = '';
+            document.getElementById('inputNPSN').value = '';
+            document.getElementById('inputUKT').value = '';
+            document.getElementById('inputIPI').value = '';
+            
+            if (Object.keys(fakultasData).length > 0) {
+                const firstFaculty = Object.keys(fakultasData)[0];
+                document.getElementById('inputFakultas').value = firstFaculty;
+                onFakultasChange();
+            }
+            document.getElementById('inputPeminatan').value = '';
+            
+            document.getElementById('inputEvent').value = 'seleksi Siswa Unggul ITB (SSU-ITB) 2026';
+            isMessageManuallyEdited = false;
+            resetPhoto();
+            setStatus('TIDAK LULUS');
+        }
+
+        function toggleForm(show) {
+            const formEl = document.getElementById('generatorForm');
+            const floatingBtn = document.getElementById('floatingEditBtn');
+            
+            if (show) {
+                formEl.style.display = 'block';
+                floatingBtn.style.display = 'none';
+            } else {
+                formEl.style.display = 'none';
+                floatingBtn.style.display = 'flex';
+            }
+        }
+
+        function printPage() {
+            window.print();
+        }
+
+        // Initialize default view
+        initFacultyDropdowns();
+        updateView();
+    </script>
+</body>
+</html>
